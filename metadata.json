@@ -1,0 +1,6 @@
+{
+  "name": "Student Activity Intelligence",
+  "description": "An AI-powered Student Activity Intelligence Platform that turns unstructured teacher observations and vision uploads into structured learning records, searchable using semantic query translation and offering detailed student analytics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
