@@ -35,6 +35,13 @@ export default function App() {
   const [chatResponse, setChatResponse] = useState<string | null>(null);
   const [analytics, setAnalytics] = useState<AnalyticsData | null>(null);
 
+  // Redirect principal away from capture log
+  useEffect(() => {
+    if (currentUser?.role === "principal" && activeTab === "capture") {
+      setActiveTab("search");
+    }
+  }, [currentUser, activeTab]);
+
   // Loading States
   const [loadingStudents, setLoadingStudents] = useState(true);
   const [loadingActivities, setLoadingActivities] = useState(true);
@@ -158,17 +165,19 @@ export default function App() {
 
           {/* Navigation Controls */}
           <nav className="flex items-center gap-1.5 bg-gray-100 p-1 rounded-2xl border border-gray-200/50">
-            <button
-              onClick={() => setActiveTab("capture")}
-              className={`text-xs px-4 py-2 rounded-xl font-bold transition-all flex items-center gap-1.5 ${
-                activeTab === "capture"
-                  ? "bg-white text-indigo-700 shadow-sm"
-                  : "text-gray-500 hover:text-gray-900"
-              }`}
-            >
-              <Sparkles className="w-4 h-4 text-amber-500 fill-amber-300" />
-              Capture Log
-            </button>
+            {currentUser?.role !== "principal" && (
+              <button
+                onClick={() => setActiveTab("capture")}
+                className={`text-xs px-4 py-2 rounded-xl font-bold transition-all flex items-center gap-1.5 ${
+                  activeTab === "capture"
+                    ? "bg-white text-indigo-700 shadow-sm"
+                    : "text-gray-500 hover:text-gray-900"
+                }`}
+              >
+                <Sparkles className="w-4 h-4 text-amber-500 fill-amber-300" />
+                Capture Log
+              </button>
+            )}
             <button
               onClick={() => setActiveTab("search")}
               className={`text-xs px-4 py-2 rounded-xl font-bold transition-all flex items-center gap-1.5 ${
